@@ -13,9 +13,11 @@
       <nav>
         <a href="{{ url_for('pages.index') }}">Home</a>
         {% if g.user %}
+          <a href="{{ url_for('ideas.propose') }}">Propose idea</a>
+          <a href="{{ url_for('ideas.my_ideas') }}">My ideas</a>
           <a href="{{ url_for('pages.profile') }}">Profile</a>
           {% if g.user['role'] == 'admin' %}
-            <a href="{{ url_for('pages.admin_dashboard') }}">Admin</a>
+            <a href="{{ url_for('admin.dashboard') }}">Admin</a>
           {% endif %}
           <form class="inline" method="post" action="{{ url_for('auth.logout') }}">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ idea['title'] }}{% endblock %}
+{% block content %}
+  <p><a href="{{ url_for('pages.index') }}">&larr; Back to the feed</a></p>
+
+  <article class="card">
+    {% if idea['status'] != 'approved' %}
+      <p><span class="badge {{ idea['status'] }}">{{ idea['status']|capitalize }}</span>
+         <span class="muted">Only you and the admin can see this idea.</span></p>
+    {% endif %}
+    <h1>
+      {{ idea['title'] }}
+      {% if idea['is_featured'] %}<span class="badge featured">Pinned</span>{% endif %}
+    </h1>
+    <p class="meta muted">
+      {{ idea['category'] }} · by {{ idea['author'] }}
+      {% if idea['published_at'] %}· published {{ idea['published_at']|day }}{% endif %}
+    </p>
+    <p class="description">{{ idea['description'] }}</p>
+    {% if idea['status'] == 'rejected' %}
+      <p class="reason"><strong>Rejection reason:</strong> {{ idea['rejection_reason'] }}</p>
+    {% endif %}
+    <p class="meta muted">
+      {{ idea['vote_count'] }} vote{{ 's' if idea['vote_count'] != 1 }} ·
+      {{ idea['comment_count'] }} comment{{ 's' if idea['comment_count'] != 1 }}
+    </p>
+  </article>
+
+  {% if idea['status'] == 'approved' %}
+    <section class="card">
+      <h2>Discussion</h2>
+      {% for comment in comments %}
+        <div class="comment">
+          <p class="meta muted"><strong>{{ comment['author'] }}</strong> · {{ comment['created_at']|day }}</p>
+          <p class="description">{{ comment['content'] }}</p>
+        </div>
+      {% else %}
+        <p class="muted">No comments yet.</p>
+      {% endfor %}
+      <p class="muted">Voting and commenting come in the next stage.</p>
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,23 +1,28 @@
-"""Simple pages. Stage 2 will add the feed, ideas and the real admin dashboard."""
-from flask import Blueprint, render_template
+"""Home page (the public feed) and the profile page."""
+from flask import Blueprint, render_template, request
 
-from auth import admin_required, login_required
+from auth import login_required
+from ideas import CATEGORIES, SEARCH_MAX, SORTS, public_feed
 
 bp = Blueprint("pages", __name__)
 
 
 @bp.route("/")
 def index():
-    return render_template("index.html")
+    search = request.args.get("q", "").strip()[:SEARCH_MAX]
+    category = request.args.get("category", "")
+    sort = request.args.get("sort", "recent")
+    if category not in CATEGORIES:       # ignore unknown values instead of failing
+        category = ""
+    if sort not in SORTS:
+        sort = "recent"
+    return render_template(
+        "index.html", ideas=public_feed(search, category, sort),
+        search=search, category=category, sort=sort, categories=CATEGORIES,
+    )
 
 
 @bp.route("/profile")
 @login_required
 def profile():
     return render_template("profile.html")
-
-
-@bp.route("/admin")
-@admin_required
-def admin_dashboard():
-    return render_template("admin.html")

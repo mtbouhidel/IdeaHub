@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Propose an idea{% endblock %}
+{% block content %}
+  <section class="card narrow wide">
+    <h1>Propose an idea</h1>
+    <p class="muted">The admin reviews every idea before it appears on the public feed.</p>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <label for="title">Title</label>
+      <input id="title" name="title" value="{{ form['title'] }}" required
+             minlength="{{ TITLE_MIN }}" maxlength="{{ TITLE_MAX }}">
+
+      <label for="category">Category</label>
+      <select id="category" name="category" required>
+        <option value="" disabled {{ 'selected' if not form['category'] }}>Choose a category</option>
+        {% for c in categories %}
+          <option value="{{ c }}" {{ 'selected' if c == form['category'] }}>{{ c }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="8" required
+                minlength="{{ DESCRIPTION_MIN }}" maxlength="{{ DESCRIPTION_MAX }}">{{ form['description'] }}</textarea>
+      <small class="muted">{{ DESCRIPTION_MIN }}-{{ DESCRIPTION_MAX }} characters.</small>
+
+      <button class="button" type="submit">Submit for review</button>
+    </form>
+  </section>
+{% endblock %}

@@ -5,8 +5,10 @@ import secrets
 
 from flask import Flask, abort, render_template, request, session
 
+import admin
 import auth
 import db
+import ideas
 import pages
 
 
@@ -52,9 +54,13 @@ def create_app(test_config=None):
     db.init_app(app)
     app.register_blueprint(auth.bp)
     app.register_blueprint(pages.bp)
+    app.register_blueprint(ideas.bp)
+    app.register_blueprint(admin.bp)
 
     # Make {{ csrf_token() }} available in every template.
     app.jinja_env.globals["csrf_token"] = csrf_token
+    # {{ some_timestamp|day }} shows only the date part ("2026-12-13 10:30:00" -> "2026-12-13").
+    app.jinja_env.filters["day"] = lambda value: value[:10] if value else ""
 
     @app.before_request
     def check_csrf():

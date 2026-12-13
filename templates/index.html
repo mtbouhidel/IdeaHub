@@ -5,7 +5,7 @@
     <h1>IdeaHub</h1>
     <p>Propose projects, events and improvements for the club, vote on ideas and join the discussion.</p>
     {% if g.user %}
-      <p>Welcome back, <strong>{{ g.user['username'] }}</strong>.</p>
+      <p><a class="button" href="{{ url_for('ideas.propose') }}">Propose an idea</a></p>
     {% else %}
       <p>
         <a class="button" href="{{ url_for('auth.register') }}">Sign up</a>
@@ -14,8 +14,44 @@
     {% endif %}
   </section>
 
-  <section class="card">
-    <h2>Public feed</h2>
-    <p class="muted">Approved ideas will appear here (coming in Stage 2).</p>
-  </section>
+  <h2>Public feed</h2>
+  <form class="filters" method="get" action="{{ url_for('pages.index') }}">
+    <input name="q" value="{{ search }}" placeholder="Search ideas" maxlength="100" aria-label="Search ideas">
+    <select name="category" aria-label="Category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+        <option value="{{ c }}" {{ 'selected' if c == category }}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <select name="sort" aria-label="Sort by">
+      <option value="recent" {{ 'selected' if sort == 'recent' }}>Most recent</option>
+      <option value="popular" {{ 'selected' if sort == 'popular' }}>Most popular</option>
+    </select>
+    <button class="button small" type="submit">Search</button>
+  </form>
+
+  {% for idea in ideas %}
+    <article class="card idea">
+      <h3>
+        <a href="{{ url_for('ideas.detail', idea_id=idea['id']) }}">{{ idea['title'] }}</a>
+        {% if idea['is_featured'] %}<span class="badge featured">Pinned</span>{% endif %}
+      </h3>
+      <p class="meta muted">
+        {{ idea['category'] }} · by {{ idea['author'] }} · {{ idea['published_at']|day }}
+      </p>
+      <p class="description">{{ idea['description']|truncate(200) }}</p>
+      <p class="meta muted">
+        {{ idea['vote_count'] }} vote{{ 's' if idea['vote_count'] != 1 }} ·
+        {{ idea['comment_count'] }} comment{{ 's' if idea['comment_count'] != 1 }}
+      </p>
+    </article>
+  {% else %}
+    <div class="card">
+      {% if search or category %}
+        <p class="muted">No ideas match your search. <a href="{{ url_for('pages.index') }}">Clear filters</a></p>
+      {% else %}
+        <p class="muted">No ideas have been published yet.</p>
+      {% endif %}
+    </div>
+  {% endfor %}
 {% endblock %}
