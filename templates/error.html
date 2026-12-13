@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+  <section class="card narrow">
+    <h1>{{ code }}: {{ title }}</h1>
+    <p>{{ message }}</p>
+    <p><a class="button secondary" href="{{ url_for('pages.index') }}">Back to home</a></p>
+  </section>
+{% endblock %}

@@ -1,0 +1,5 @@
+# Never commit these: the database holds user data, secret_key signs login cookies.
+instance/
+.venv/
+__pycache__/
+*.pyc

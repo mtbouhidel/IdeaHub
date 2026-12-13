@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+  <section class="hero">
+    <h1>IdeaHub</h1>
+    <p>Propose projects, events and improvements for the club, vote on ideas and join the discussion.</p>
+    {% if g.user %}
+      <p>Welcome back, <strong>{{ g.user['username'] }}</strong>.</p>
+    {% else %}
+      <p>
+        <a class="button" href="{{ url_for('auth.register') }}">Sign up</a>
+        <a class="button secondary" href="{{ url_for('auth.login') }}">Log in</a>
+      </p>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2>Public feed</h2>
+    <p class="muted">Approved ideas will appear here (coming in Stage 2).</p>
+  </section>
+{% endblock %}

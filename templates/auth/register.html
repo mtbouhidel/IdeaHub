@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Sign up{% endblock %}
+{% block content %}
+  <section class="card narrow">
+    <h1>Sign up</h1>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <label for="username">Username</label>
+      <input id="username" name="username" value="{{ username }}" required
+             minlength="3" maxlength="30" autocomplete="username">
+      <small class="muted">3-30 characters: letters, numbers, underscore.</small>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" value="{{ email }}" required
+             maxlength="254" autocomplete="email">
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required
+             minlength="8" maxlength="128" autocomplete="new-password">
+      <small class="muted">At least 8 characters.</small>
+
+      <button class="button" type="submit">Create account</button>
+    </form>
+    <p class="muted">Already have an account? <a href="{{ url_for('auth.login') }}">Log in</a></p>
+  </section>
+{% endblock %}

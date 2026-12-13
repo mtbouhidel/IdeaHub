@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+  <section class="card">
+    <h1>Your profile</h1>
+    <dl class="details">
+      <dt>Username</dt><dd>{{ g.user['username'] }}</dd>
+      <dt>Email</dt><dd>{{ g.user['email'] }}</dd>
+      <dt>Name</dt><dd>{{ g.user['full_name'] or 'Not set' }}</dd>
+      <dt>Bio</dt><dd>{{ g.user['bio'] or 'Not set' }}</dd>
+      <dt>Role</dt><dd>{{ g.user['role'] }}</dd>
+      <dt>Member since</dt><dd>{{ g.user['created_at'] }}</dd>
+    </dl>
+    <p class="muted">Editing your name and bio will come in a later stage.</p>
+  </section>
+{% endblock %}

@@ -1,0 +1,69 @@
+/* IdeaHub styles. Colors live in the variables below: change them to re-theme the site. */
+:root {
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #1c2330;
+  --muted: #667085;
+  --accent: #2f5fd0;
+  --accent-text: #ffffff;
+  --border: #dde1e8;
+  --error-bg: #fdecec;
+  --error-text: #9b1c1c;
+  --success-bg: #e8f6ee;
+  --success-text: #1b6b3a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.container { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+
+/* Header and navigation (wraps on small screens) */
+.site-header { background: var(--card); border-bottom: 1px solid var(--border); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; padding-bottom: 12px; }
+.brand { font-weight: 700; font-size: 1.25rem; color: var(--accent); text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+nav a { color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--accent); }
+form.inline { display: inline; margin: 0; }
+button.link { background: none; border: none; padding: 0; font: inherit; color: var(--text); cursor: pointer; }
+button.link:hover { color: var(--accent); }
+
+main { padding-top: 24px; padding-bottom: 48px; }
+
+.hero { padding: 24px 0 8px; }
+.hero h1 { margin: 0 0 8px; font-size: 2rem; }
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+.card.narrow { max-width: 440px; margin-left: auto; margin-right: auto; }
+.card h1, .card h2 { margin-top: 0; }
+
+.muted { color: var(--muted); }
+small.muted { display: block; margin-top: 2px; }
+
+/* Forms */
+label { display: block; margin: 14px 0 4px; font-weight: 600; }
+input { width: 100%; padding: 10px; font: inherit; border: 1px solid var(--border); border-radius: 6px; }
+input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.button { display: inline-block; margin-top: 16px; padding: 10px 16px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+          background: var(--accent); color: var(--accent-text); border: 1px solid var(--accent); border-radius: 6px; }
+.button.secondary { background: transparent; color: var(--accent); }
+.hero .button { margin-top: 4px; }
+
+/* Messages */
+.flash { padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; }
+.flash.error { background: var(--error-bg); color: var(--error-text); }
+.flash.success { background: var(--success-bg); color: var(--success-text); }
+
+/* Profile details */
+dl.details { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; margin: 0 0 12px; }
+dl.details dt { font-weight: 600; }
+dl.details dd { margin: 0; word-break: break-word; }
