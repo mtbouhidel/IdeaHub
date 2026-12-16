@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ idea['title'] }}{% endblock %}
 {% block content %}
+  {% set is_owner = g.user and g.user['id'] == idea['user_id'] %}
   <p><a href="{{ url_for('pages.index') }}">&larr; Back to the feed</a></p>
 
   <article class="card">
@@ -24,20 +25,69 @@
       {{ idea['vote_count'] }} vote{{ 's' if idea['vote_count'] != 1 }} ·
       {{ idea['comment_count'] }} comment{{ 's' if idea['comment_count'] != 1 }}
     </p>
+
+    {% if idea['status'] == 'approved' %}
+      <div class="actions">
+        {% if not g.user %}
+          <a class="button small" href="{{ url_for('auth.login', next=url_for('ideas.detail', idea_id=idea['id'])) }}">Log in to vote</a>
+        {% elif has_voted %}
+          <form method="post" action="{{ url_for('interactions.unvote', idea_id=idea['id']) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="button small secondary" type="submit">Remove my vote</button>
+          </form>
+        {% else %}
+          <form method="post" action="{{ url_for('interactions.vote', idea_id=idea['id']) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="button small" type="submit">Vote</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if is_owner %}
+      <div class="actions">
+        {% if idea['status'] != 'archived' %}
+          <a class="button small secondary" href="{{ url_for('ideas.edit', idea_id=idea['id']) }}">
+            {{ 'Edit and resubmit' if idea['status'] == 'rejected' else 'Edit' }}</a>
+        {% endif %}
+        <form method="post" action="{{ url_for('ideas.delete', idea_id=idea['id']) }}"
+              onsubmit="return confirm('Withdraw this idea? It will be deleted with its votes and comments.');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button small danger" type="submit">Withdraw idea</button>
+        </form>
+      </div>
+    {% endif %}
   </article>
 
   {% if idea['status'] == 'approved' %}
-    <section class="card">
+    <section class="card" id="discussion">
       <h2>Discussion</h2>
       {% for comment in comments %}
         <div class="comment">
           <p class="meta muted"><strong>{{ comment['author'] }}</strong> · {{ comment['created_at']|day }}</p>
           <p class="description">{{ comment['content'] }}</p>
+          {% if g.user and (g.user['id'] == comment['user_id'] or g.user['role'] == 'admin') %}
+            <form method="post" action="{{ url_for('interactions.delete_comment', comment_id=comment['id']) }}"
+                  onsubmit="return confirm('Delete this comment?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="link small" type="submit">Delete</button>
+            </form>
+          {% endif %}
         </div>
       {% else %}
         <p class="muted">No comments yet.</p>
       {% endfor %}
-      <p class="muted">Voting and commenting come in the next stage.</p>
+
+      {% if g.user %}
+        <form class="comment-form" method="post" action="{{ url_for('interactions.comment', idea_id=idea['id']) }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="content">Add a comment</label>
+          <textarea id="content" name="content" rows="3" required maxlength="{{ COMMENT_MAX }}"></textarea>
+          <button class="button small" type="submit">Post comment</button>
+        </form>
+      {% else %}
+        <p class="muted"><a href="{{ url_for('auth.login', next=url_for('ideas.detail', idea_id=idea['id'])) }}">Log in</a> to comment.</p>
+      {% endif %}
     </section>
   {% endif %}
 {% endblock %}

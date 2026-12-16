@@ -1,7 +1,8 @@
 # IdeaHub
 
 Community idea management platform (Python + Flask + SQLite). Built from the "IdeaHub: system design" PDF.
-**Status: Stage 2 (accounts, ideas, public feed, admin review).** Voting, comments, editing and withdrawing ideas come in Stage 3.
+**Status: Stage 3 (accounts, ideas, public feed, admin review, votes, comments, edit and withdraw).**
+Not built: profile editing (name, bio, picture) and editing a comment (you can delete it).
 
 ## Run it (Windows, from this folder)
 
@@ -33,20 +34,36 @@ python -m unittest -v
 | `db.py` | Opens the SQLite database, creates tables from `schema.sql` |
 | `schema.sql` | The 4 tables (users, ideas, votes, comments) and their rules |
 | `auth.py` | Sign up, log in, log out, `login_required` and `admin_required` |
-| `ideas.py` | Propose idea, My Ideas, idea details, the public feed query (search, category, sort) |
+| `ideas.py` | Propose, edit, withdraw, My Ideas, idea details, the public feed query (search, category, sort) |
+| `interactions.py` | Vote, withdraw a vote, post a comment, delete a comment |
 | `admin.py` | Admin dashboard and actions: approve, reject, pin, unpin, archive |
 | `pages.py` | Home page (the feed) and profile |
 | `create_admin.py` | Script that creates the admin account |
 | `templates/` | HTML pages (Jinja) |
 | `static/style.css` | Styles |
-| `tests/` | Automated tests (`test_stage1.py` accounts, `test_stage2.py` ideas and admin) |
+| `tests/` | Automated tests (`test_stage1.py` accounts, `test_stage2.py` ideas and admin, `test_stage3.py` votes, comments, edit, withdraw) |
 
 ## Pages
 
 | Address | Who | What |
 |---|---|---|
 | `/` | everyone | Public feed: approved ideas, pinned first; search, category, sort |
-| `/ideas/<id>` | everyone (approved ideas); author and admin (their own other ideas) | Idea details |
+| `/ideas/<id>` | everyone (approved ideas); author and admin (their own other ideas) | Idea details, vote, discussion |
+| `/ideas/<id>/edit` | the author only | Edit an idea. Rejected: resubmit. Published: goes back to review |
 | `/ideas/new` | members | Propose an idea (saved as pending) |
 | `/my-ideas` | members | Your ideas with status and rejection reasons |
 | `/admin` | admin only | Review pending ideas; pin, unpin, archive published ones |
+
+## Business rules in the code
+
+| Rule | Where |
+|---|---|
+| BR03 new ideas are pending | `propose()` in `ideas.py` (status is never read from the form) |
+| BR04, BR11 public feed | `public_feed()` in `ideas.py` |
+| BR05 login needed | `@login_required` in `auth.py` on every member route |
+| BR06 one vote per idea | `UNIQUE (user_id, idea_id)` in `schema.sql`, handled in `vote()` |
+| BR07 withdraw a vote | `unvote()` in `interactions.py` |
+| BR08 own content only | `require_owner()` in `ideas.py`, owner check in `delete_comment()` |
+| BR09, BR10, BR12 admin actions | `admin.py` (and CHECK rules in `schema.sql`) |
+| BR13, BR14 edit and resubmit | `edit()` in `ideas.py` |
+| BR15 archived ideas closed | status check inside the INSERT in `vote()` and `comment()` |

@@ -13,7 +13,6 @@
       <nav>
         <a href="{{ url_for('pages.index') }}">Home</a>
         {% if g.user %}
-          <!-- <a href="{{ url_for('ideas.propose') }}">Propose idea</a> -->
           <a href="{{ url_for('ideas.my_ideas') }}">My ideas</a>
           <a href="{{ url_for('pages.profile') }}">Profile</a>
           {% if g.user['role'] == 'admin' %}

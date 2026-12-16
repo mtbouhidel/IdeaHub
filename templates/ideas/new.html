@@ -1,9 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Propose an idea{% endblock %}
+{% block title %}{{ heading }}{% endblock %}
 {% block content %}
   <section class="card narrow wide">
-    <h1>Propose an idea</h1>
-    <p class="muted">The admin reviews every idea before it appears on the public feed.</p>
+    <h1>{{ heading }}</h1>
+    {% if intro %}<p class="muted">{{ intro }}</p>{% endif %}
+    {% if reason %}
+      <p class="reason"><strong>Rejection reason:</strong> {{ reason }}</p>
+    {% endif %}
+    {% if notice %}<p class="muted">{{ notice }}</p>{% endif %}
+
+    {# No "action" on the form: it posts back to the page it was opened from. #}
     <form method="post">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
@@ -24,7 +30,7 @@
                 minlength="{{ DESCRIPTION_MIN }}" maxlength="{{ DESCRIPTION_MAX }}">{{ form['description'] }}</textarea>
       <small class="muted">{{ DESCRIPTION_MIN }}-{{ DESCRIPTION_MAX }} characters.</small>
 
-      <button class="button" type="submit">Submit for review</button>
+      <button class="button" type="submit">{{ submit_label }}</button>
     </form>
   </section>
 {% endblock %}

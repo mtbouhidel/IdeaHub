@@ -26,11 +26,21 @@
         {{ idea['vote_count'] }} vote{{ 's' if idea['vote_count'] != 1 }} ·
         {{ idea['comment_count'] }} comment{{ 's' if idea['comment_count'] != 1 }}
       </p>
+      <div class="actions">
+        {% if idea['status'] != 'archived' %}
+          <a class="button small secondary" href="{{ url_for('ideas.edit', idea_id=idea['id']) }}">
+            {{ 'Edit and resubmit' if idea['status'] == 'rejected' else 'Edit' }}</a>
+        {% endif %}
+        <form method="post" action="{{ url_for('ideas.delete', idea_id=idea['id']) }}"
+              onsubmit="return confirm('Withdraw this idea? It will be deleted with its votes and comments.');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="button small danger" type="submit">Withdraw</button>
+        </form>
+      </div>
     </article>
   {% else %}
     <div class="card">
       <p class="muted">You have not proposed any idea yet.</p>
     </div>
   {% endfor %}
-  {% if ideas %}<p class="muted">Editing and withdrawing your ideas comes in the next stage.</p>{% endif %}
 {% endblock %}

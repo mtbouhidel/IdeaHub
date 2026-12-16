@@ -9,6 +9,7 @@ import admin
 import auth
 import db
 import ideas
+import interactions
 import pages
 
 
@@ -55,6 +56,7 @@ def create_app(test_config=None):
     app.register_blueprint(auth.bp)
     app.register_blueprint(pages.bp)
     app.register_blueprint(ideas.bp)
+    app.register_blueprint(interactions.bp)
     app.register_blueprint(admin.bp)
 
     # Make {{ csrf_token() }} available in every template.

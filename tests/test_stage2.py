@@ -464,11 +464,9 @@ class AdminTests(Stage2Case):
 class NavigationTests(Stage2Case):
     def test_nav_links_depend_on_who_is_logged_in(self):
         visitor = self.page("/")
-        self.assertNotIn("Propose idea", visitor)
         self.assertNotIn("My ideas", visitor)
         self.add_user("ahmed")
         member = self.page("/", self.client_for("ahmed"))
-        self.assertIn("Propose idea", member)
         self.assertIn("My ideas", member)
         self.assertNotIn('href="/admin"', member)
         self.add_user("owner", role="admin")
