@@ -45,7 +45,8 @@ body {
 /* Header and navigation (wraps on small screens) */
 .site-header { background: var(--card); border-bottom: 1px solid var(--border); }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; padding-bottom: 12px; }
-.brand { font-weight: 700; font-size: 1.25rem; color: var(--accent); text-decoration: none; }
+.brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.25rem; color: var(--accent); text-decoration: none; }
+.brand-icon { width: 32px; height: 32px; flex: none; border-radius: 8px; }
 nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-left: auto; }
 .site-nav { gap: 4px; }
 .site-nav a { display: inline-flex; align-items: center; color: var(--text); text-decoration: none; }
