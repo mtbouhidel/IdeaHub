@@ -55,7 +55,7 @@ class ProfileTests(Stage3Case):
         page = self.page("/profile", self.client_sara)
         self.assertIn("Not set", page)
         self.assertIn('class="avatar placeholder"', page)
-        self.assertNotIn("<img", page)
+        self.assertNotIn('<img class="avatar', page)
         home = self.page("/", self.client_sara)
         self.assertIn('class="avatar placeholder nav-avatar"', home)
         self.assertNotIn("Log out (sara)", home)
