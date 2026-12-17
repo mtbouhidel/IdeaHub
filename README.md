@@ -1,10 +1,23 @@
 # IdeaHub
 
-Community idea management platform (Python + Flask + SQLite). Built from the "IdeaHub: system design" PDF.
-**Status: Stage 3.1 (accounts, profile, ideas, public feed, admin review, votes, comments, edit and withdraw).**
-Not built: editing a comment (you can delete it), changing your email or password, uploading a picture file (the picture is a web address).
+IdeaHub is a community idea management platform for the CSCC club.
+Built with Python, Flask, and SQLite from the "IdeaHub: system design" PDF (not included in the repository), it lets members propose, discuss, and review ideas, share suggestions, vote, and comment, while administrators review submissions and manage published ideas.
 
-## Run it (Windows, from this folder)
+## Features
+
+- Public feed of approved ideas, with search, category filters, and sorting
+- Member registration, sign-in, and profile editing
+- Idea creation, editing, withdrawal, and status tracking
+- One vote per member per idea, with the option to withdraw a vote
+- Idea discussions with comments
+- Administrator review: approve, reject, feature, and archive ideas
+- Responsive interface with light and dark themes
+
+Profile pictures are supplied as web addresses; image uploads are not supported.
+
+## Run it
+
+### Windows
 
 ```
 python -m venv .venv
@@ -14,9 +27,21 @@ python create_admin.py
 python app.py
 ```
 
+- PowerShell may block `activate` ("running scripts is disabled"). Either use the normal Command Prompt (cmd), or skip activation and run `.venv\Scripts\python app.py`.
+
+### Linux
+
+```
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python create_admin.py
+python app.py
+```
+
 Then open http://127.0.0.1:5000
 
-- PowerShell may block `activate` ("running scripts is disabled"). Either use the normal Command Prompt (cmd), or skip activation and run `.venv\Scripts\python app.py`.
+
 - `create_admin.py` creates the owner account (asks for username, email, password). Run it once.
 - The database and the secret key are created automatically in `instance/` (not committed to git).
 
