@@ -56,13 +56,6 @@ python -m unittest -v
 | `/my-ideas` | members | Your ideas with status and rejection reasons |
 | `/admin` | admin only | Review pending ideas; pin, unpin, archive published ones |
 
-## Rules you can change
-
-- Categories, title, description and comment length limits: top of `ideas.py`.
-- Password length and username format: top of `auth.py`.
-- Name, biography and picture-address limits: top of `pages.py`.
-- How many characters of a description show on the feed: `truncate(200)` in `templates/index.html`.
-
 ## Business rules in the code
 
 | Rule | Where |
