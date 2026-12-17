@@ -15,6 +15,16 @@ Built with Python, Flask, and SQLite from the "IdeaHub: system design" PDF (not 
 
 Profile pictures are supplied as web addresses; image uploads are not supported.
 
+## Tech stack and security
+
+- **Stack:** Python (built and tested with 3.13), Flask, SQLite, Jinja templates, HTML/CSS/JavaScript.
+- **Passwords** are stored hashed, never as plain text.
+- **SQL queries** are parameterized (no string concatenation), so user input cannot change a query.
+- **Permissions** are checked on the server for every protected action (members, admin, and the owner of an idea or comment), not only by hiding buttons.
+- **CSRF tokens** protect every form that changes data, and the session cookie is `HttpOnly` with `SameSite=Lax`.
+- **User text** is escaped by the templates, so HTML typed into an idea, comment or profile is shown as text.
+- Business rules from the system design are also enforced by the database itself (unique usernames and emails, one vote per member per idea, valid statuses). See "Business rules in the code" below.
+
 ## Run it
 
 ### Windows
@@ -95,3 +105,14 @@ python -m unittest -v
 | BR09, BR10, BR12 admin actions | `admin.py` (and CHECK rules in `schema.sql`) |
 | BR13, BR14 edit and resubmit | `edit()` in `ideas.py` |
 | BR15 archived ideas closed | status check inside the INSERT in `vote()` and `comment()` |
+
+## Known limitations
+
+- Comments can be deleted but not edited.
+- Email and password cannot be changed from the profile page.
+- Profile pictures are web addresses only; there is no image upload.
+- The `instance/` folder (database and secret key) is created on first run and must never be committed.
+
+## About the code
+
+Most of the code was written with AI assistance (Claude & GitHub Copilot). The author ran it, reviewed it, tested it with the automated suite and in the browser, and modified it.
