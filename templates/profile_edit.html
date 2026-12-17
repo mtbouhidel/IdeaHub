@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Edit profile{% endblock %}
+{% block content %}
+  <section class="card narrow wide">
+    <h1>Edit profile</h1>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+      <label for="full_name">Name</label>
+      <input id="full_name" name="full_name" value="{{ form['full_name'] }}" maxlength="{{ FULL_NAME_MAX }}"
+             autocomplete="name">
+
+      <label for="username">Username</label>
+      <input id="username" name="username" value="{{ form['username'] }}" required
+             minlength="3" maxlength="30" autocomplete="username">
+      <small class="muted">3-30 characters: letters, numbers, underscore. It is shown next to your ideas and comments.</small>
+
+      <label for="bio">Biography</label>
+      <textarea id="bio" name="bio" rows="4" maxlength="{{ BIO_MAX }}">{{ form['bio'] }}</textarea>
+
+      <label for="avatar_url">Profile picture address</label>
+      <input id="avatar_url" name="avatar_url" type="url" value="{{ form['avatar_url'] }}"
+             maxlength="{{ AVATAR_URL_MAX }}" placeholder="https://example.com/me.png">
+      <small class="muted">A link to an image on the web (http:// or https://). Leave empty for none.</small>
+
+      <p class="muted">Email: {{ g.user['email'] }} (it cannot be changed here).</p>
+
+      <button class="button" type="submit">Save profile</button>
+      <a class="button secondary" href="{{ url_for('pages.profile') }}">Cancel</a>
+    </form>
+  </section>
+{% endblock %}
