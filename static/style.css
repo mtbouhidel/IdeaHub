@@ -1,5 +1,6 @@
 /* IdeaHub styles. Colors live in the variables below: change them to re-theme the site. */
 :root {
+  color-scheme: light;
   --bg: #f6f7f9;
   --card: #ffffff;
   --text: #1c2330;
@@ -13,6 +14,21 @@
   --success-text: #1b6b3a;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111827;
+  --card: #1f2937;
+  --text: #f3f4f6;
+  --muted: #b6bfcc;
+  --accent: #79a7ff;
+  --accent-text: #111827;
+  --border: #374151;
+  --error-bg: #3b2024;
+  --error-text: #ffb4ab;
+  --success-bg: #18372a;
+  --success-text: #98d5b2;
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -21,6 +37,7 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.5;
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .container { max-width: 880px; margin: 0 auto; padding: 0 16px; }
@@ -29,12 +46,51 @@ body {
 .site-header { background: var(--card); border-bottom: 1px solid var(--border); }
 .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 12px; padding-bottom: 12px; }
 .brand { font-weight: 700; font-size: 1.25rem; color: var(--accent); text-decoration: none; }
-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
-nav a { color: var(--text); text-decoration: none; }
-nav a:hover { color: var(--accent); }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-left: auto; }
+.site-nav { gap: 4px; }
+.site-nav a { display: inline-flex; align-items: center; color: var(--text); text-decoration: none; }
+.site-nav a:not(.nav-profile) { padding: 8px 10px; border-radius: 8px; font-weight: 550; }
+.site-nav a:not(.nav-profile):hover,
+.site-nav .nav-logout:hover { background: var(--bg); color: var(--text); }
+.site-nav a:focus-visible,
+.site-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.site-nav .nav-profile { padding: 2px; border-radius: 50%; }
+.site-nav .nav-profile:hover { background: var(--bg); }
+.site-nav .avatar.nav-avatar { width: 32px; height: 32px; }
+.site-nav .avatar.placeholder.nav-avatar { font-size: 0.9rem; }
+.site-nav .nav-logout { padding: 8px 10px; border-radius: 8px; font-weight: 550; }
+.theme-toggle {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+.theme-toggle:hover { background: var(--border); transform: translateY(-1px); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme-icon { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.moon-icon { fill: currentColor; stroke: none; }
+:root[data-theme="dark"] .moon-icon { display: none; }
+:root:not([data-theme="dark"]) .sun-icon { display: none; }
 form.inline { display: inline; margin: 0; }
 button.link { background: none; border: none; padding: 0; font: inherit; color: var(--text); cursor: pointer; }
 button.link:hover { color: var(--accent); }
+
+@media (max-width: 640px) {
+  .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; }
+  .brand { grid-column: 1; grid-row: 1; }
+  nav { grid-column: 1 / -1; grid-row: 2; margin-left: 0; gap: 2px; }
+  .site-nav a:not(.nav-profile) { padding: 6px 7px; font-size: 0.95rem; }
+  .site-nav .nav-logout { padding: 6px 7px; font-size: 0.95rem; }
+  .theme-toggle { grid-column: 2; grid-row: 1; }
+}
 
 /* main.container (not just main): the .container rule above would override the padding */
 main.container { padding-top: 24px; padding-bottom: 48px; }
@@ -42,6 +98,11 @@ a { color: var(--accent); }
 
 .hero { padding: 24px 0 8px; }
 .hero h1 { margin: 0 0 8px; font-size: 2rem; }
+.welcome-message {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+.welcome-message strong { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
 
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 16px; }
 .card.narrow { max-width: 440px; margin-left: auto; margin-right: auto; }
@@ -53,7 +114,7 @@ textarea { resize: vertical; }
 
 /* Forms */
 label { display: block; margin: 14px 0 4px; font-weight: 600; }
-input, textarea, select { width: 100%; padding: 10px; font: inherit; border: 1px solid var(--border); border-radius: 6px; }
+input, textarea, select { width: 100%; padding: 10px; font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: 6px; }
 input:focus, textarea:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .button { display: inline-block; margin-top: 16px; padding: 10px 16px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
@@ -87,6 +148,8 @@ dl.details dd { margin: 0; word-break: break-word; }
 .badge.rejected { background: var(--error-bg); color: var(--error-text); }
 .badge.archived { background: var(--border); color: var(--muted); }
 .badge.featured { background: #e3ebff; color: var(--accent); }
+:root[data-theme="dark"] .badge.pending { background: #4a3b1a; color: #f6d98b; }
+:root[data-theme="dark"] .badge.featured { background: #263a60; color: #a9c3ff; }
 
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .filters input { flex: 1 1 200px; width: auto; }
@@ -96,6 +159,8 @@ dl.details dd { margin: 0; word-break: break-word; }
 .button.small { margin-top: 0; padding: 6px 12px; font-size: 0.9rem; }
 .button.danger { background: #b42318; border-color: #b42318; color: #fff; }
 .button.secondary.danger { background: transparent; color: #b42318; }
+:root[data-theme="dark"] .button.danger { background: #9f2d28; border-color: #9f2d28; }
+:root[data-theme="dark"] .button.secondary.danger { color: #ffb4ab; border-color: #ffb4ab; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .actions form { margin: 0; }
 form.reject { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--border); }

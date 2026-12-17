@@ -56,6 +56,9 @@ class ProfileTests(Stage3Case):
         self.assertIn("Not set", page)
         self.assertIn('class="avatar placeholder"', page)
         self.assertNotIn("<img", page)
+        home = self.page("/", self.client_sara)
+        self.assertIn('class="avatar placeholder nav-avatar"', home)
+        self.assertNotIn("Log out (sara)", home)
 
     def test_the_picture_is_only_shown_when_set(self):
         self.assertNotIn('<img class="avatar"', self.page("/profile", self.client_sara))
@@ -76,7 +79,11 @@ class ProfileTests(Stage3Case):
         self.add_comment(self.sara, idea, "my comment")
         self.edit(FULL)
         self.assertEqual(self.client_sara.get("/profile").status_code, 200)               # still logged in
-        self.assertIn("Log out (sara_b)", self.page("/", self.client_sara))
+        home = self.page("/", self.client_sara)
+        self.assertIn('class="avatar nav-avatar"', home)
+        self.assertIn('src="https://example.com/sara.png"', home)
+        self.assertIn("Log out", home)
+        self.assertNotIn("Log out (sara_b)", home)
         feed = self.page("/")
         self.assertIn("by sara_b", feed)
         self.assertNotIn("by sara ", feed)

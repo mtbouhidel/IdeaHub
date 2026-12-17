@@ -1,30 +1,55 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Home{% endblock %} · IdeaHub</title>
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem("ideahub-theme");
+      var theme = savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
   <header class="site-header">
     <div class="container bar">
       <a class="brand" href="{{ url_for('pages.index') }}">IdeaHub</a>
-      <nav>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">
+        <svg class="theme-icon moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z" />
+        </svg>
+        <svg class="theme-icon sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.75" />
+          <path
+            d="M12 2v2.25M12 19.75V22M4.93 4.93l1.59 1.59M17.48 17.48l1.59 1.59M2 12h2.25M19.75 12H22M4.93 19.07l1.59-1.59M17.48 6.52l1.59-1.59" />
+        </svg>
+      </button>
+      <nav class="site-nav" aria-label="Main navigation">
         <a href="{{ url_for('pages.index') }}">Home</a>
         {% if g.user %}
-          <a href="{{ url_for('ideas.my_ideas') }}">My ideas</a>
-          <a href="{{ url_for('pages.profile') }}">Profile</a>
-          {% if g.user['role'] == 'admin' %}
-            <a href="{{ url_for('admin.dashboard') }}">Admin</a>
+        <a href="{{ url_for('ideas.my_ideas') }}">My ideas</a>
+        {% if g.user['role'] == 'admin' %}
+        <a href="{{ url_for('admin.dashboard') }}">Admin</a>
+        {% endif %}
+        <form class="inline" method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="link nav-logout" type="submit">Log out</button>
+        </form>
+        <a class="nav-profile" href="{{ url_for('pages.profile') }}" aria-label="Your profile" title="Your profile">
+          {% if g.user['avatar_url'] %}
+          <img class="avatar nav-avatar" src="{{ g.user['avatar_url'] }}" alt="" referrerpolicy="no-referrer">
+          {% else %}
+          <span class="avatar placeholder nav-avatar" aria-hidden="true">{{ g.user['username'][0]|upper }}</span>
           {% endif %}
-          <form class="inline" method="post" action="{{ url_for('auth.logout') }}">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button class="link" type="submit">Log out ({{ g.user['username'] }})</button>
-          </form>
+        </a>
         {% else %}
-          <a href="{{ url_for('auth.login') }}">Log in</a>
-          <a href="{{ url_for('auth.register') }}">Sign up</a>
+        <a href="{{ url_for('auth.login') }}">Log in</a>
+        <a href="{{ url_for('auth.register') }}">Sign up</a>
         {% endif %}
       </nav>
     </div>
@@ -32,9 +57,28 @@
 
   <main class="container">
     {% for category, message in get_flashed_messages(with_categories=true) %}
-      <div class="flash {{ category }}">{{ message }}</div>
+    <div class="flash {{ category }}">{{ message }}</div>
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
+  <script>
+    (function () {
+      var toggle = document.querySelector(".theme-toggle");
+
+      function updateTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        toggle.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+        toggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      }
+
+      updateTheme(document.documentElement.getAttribute("data-theme"));
+      toggle.addEventListener("click", function () {
+        var theme = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        localStorage.setItem("ideahub-theme", theme);
+        updateTheme(theme);
+      });
+    })();
+  </script>
 </body>
+
 </html>

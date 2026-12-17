@@ -3,6 +3,9 @@
 {% block content %}
   <section class="hero">
     <h1>IdeaHub</h1>
+    {% if g.user %}
+      <p class="welcome-message">Welcome back, <strong>{{ g.user['username'] }}</strong>.</p>
+    {% endif %}
     <p>Propose projects, events and improvements for the club, vote on ideas and join the discussion.</p>
     {% if g.user %}
       <p><a class="button" href="{{ url_for('ideas.propose') }}">Propose an idea</a></p>

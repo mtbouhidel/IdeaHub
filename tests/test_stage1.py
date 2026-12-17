@@ -192,7 +192,7 @@ class LoginTests(IdeaHubTestCase):
         self.assertEqual(profile.status_code, 200)
         html = profile.get_data(as_text=True)
         self.assertIn("alice@example.com", html)
-        self.assertIn("Log out (alice)", html)
+        self.assertIn("Log out", html)
 
     def test_login_with_email_works_too(self):
         self.register()
