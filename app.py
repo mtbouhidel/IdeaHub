@@ -2,6 +2,7 @@
 import hmac
 import os
 import secrets
+from datetime import datetime, timezone
 
 from flask import Flask, abort, render_template, request, session
 
@@ -40,6 +41,29 @@ def csrf_token():
     return token
 
 
+def time_ago(value):
+    try:
+        published = datetime.fromisoformat(value)
+    except (TypeError, ValueError):
+        return value or ""
+    if published.tzinfo is None:
+        published = published.replace(tzinfo=timezone.utc)
+    elapsed = datetime.now(timezone.utc) - published.astimezone(timezone.utc)
+    seconds = max(0, int(elapsed.total_seconds()))
+    for interval, unit in (
+        (365 * 24 * 60 * 60, "year"),
+        (30 * 24 * 60 * 60, "month"),
+        (7 * 24 * 60 * 60, "week"),
+        (24 * 60 * 60, "day"),
+        (60 * 60, "hour"),
+        (60, "minute"),
+    ):
+        if seconds >= interval:
+            count = seconds // interval
+            return f"{count} {unit}{'' if count == 1 else 's'} ago"
+    return "just now"
+
+
 def create_app(test_config=None):
     app = Flask(__name__)
     os.makedirs(app.instance_path, exist_ok=True)       # <project>/instance holds DB + key
@@ -63,6 +87,7 @@ def create_app(test_config=None):
     app.jinja_env.globals["csrf_token"] = csrf_token
     # {{ some_timestamp|day }} shows only the date part ("2026-12-13 10:30:00" -> "2026-12-13").
     app.jinja_env.filters["day"] = lambda value: value[:10] if value else ""
+    app.jinja_env.filters["timeago"] = time_ago
 
     @app.before_request
     def check_csrf():

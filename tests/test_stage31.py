@@ -85,8 +85,8 @@ class ProfileTests(Stage3Case):
         self.assertIn("Log out", home)
         self.assertNotIn("Log out (sara_b)", home)
         feed = self.page("/")
-        self.assertIn("by sara_b", feed)
-        self.assertNotIn("by sara ", feed)
+        self.assertIn("@sara_b", feed)
+        self.assertNotIn("@sara ", feed)
         self.assertIn("sara_b", self.page(f"/ideas/{idea}"))
         fresh = self.app.test_client()
         self.assertEqual(self.login("sara_b", client=fresh).status_code, 302)              # new name logs in

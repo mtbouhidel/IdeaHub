@@ -247,21 +247,43 @@ class FeedTests(Stage2Case):
 
     def test_cards_show_author_date_category_and_counts(self):
         author, other = self.add_user("ahmed"), self.add_user("sara")
+        with self.app.app_context():
+            db = get_db()
+            db.execute("UPDATE users SET avatar_url = ? WHERE id = ?",
+                       ("https://example.com/ahmed.png", author))
+            db.commit()
         idea = self.add_idea(author, title="Monthly Hackathon", status="approved")
+        self.add_idea(other, title="Another approved idea", status="approved")
         self.add_vote(author, idea)
         self.add_vote(other, idea)
         self.add_comment(other, idea)
         html = self.page("/")
-        for text in ["Monthly Hackathon", "by ahmed", "2026-01-01", "Event", "2 votes", "1 comment"]:
+        for text in ["Monthly Hackathon", "@ahmed", 'datetime="2026-01-01 10:00:00"',
+                     "category-chip"]:
             self.assertIn(text, html)
-        self.assertNotIn("1 comments", html)
+        self.assertIn('<img class="feed-avatar" src="https://example.com/ahmed.png"', html)
+        self.assertIn('aria-hidden="true">S</span>', html)
+        self.assertIn("2 votes ·", html)
+        self.assertIn("1 comment", html)
 
-    def test_long_descriptions_are_shortened_on_the_feed(self):
+    def test_long_descriptions_are_rendered_for_css_line_clamping(self):
         author = self.add_user("ahmed")
-        self.add_idea(author, description="word " * 200, status="approved")
+        description = "word " * 200
+        self.add_idea(author, description=description, status="approved")
         html = self.page("/")
-        self.assertIn("...", html)
-        self.assertLess(len(html), 6000)
+        self.assertIn(description, html)
+        self.assertIn("feed-description", html)
+
+    def test_feed_shows_counts_without_vote_or_comment_buttons(self):
+        author = self.add_user("ahmed")
+        idea = self.add_idea(author, status="approved")
+        self.add_vote(author, idea)
+        self.add_comment(author, idea)
+        html = self.page("/")
+        self.assertIn("1 vote ·", html)
+        self.assertIn("1 comment", html)
+        self.assertNotIn('class="feed-action', html)
+        self.assertNotIn(f'href="/ideas/{idea}#discussion"', html)
 
     def test_empty_feed_messages(self):
         self.assertIn("No ideas have been published yet", self.page("/"))

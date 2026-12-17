@@ -17,44 +17,62 @@
     {% endif %}
   </section>
 
-  <h2>Public feed</h2>
-  <form class="filters" method="get" action="{{ url_for('pages.index') }}">
-    <input name="q" value="{{ search }}" placeholder="Search ideas" maxlength="100" aria-label="Search ideas">
-    <select name="category" aria-label="Category">
-      <option value="">All categories</option>
-      {% for c in categories %}
-        <option value="{{ c }}" {{ 'selected' if c == category }}>{{ c }}</option>
-      {% endfor %}
-    </select>
-    <select name="sort" aria-label="Sort by">
-      <option value="recent" {{ 'selected' if sort == 'recent' }}>Most recent</option>
-      <option value="popular" {{ 'selected' if sort == 'popular' }}>Most popular</option>
-    </select>
-    <button class="button small" type="submit">Search</button>
-  </form>
+  <section class="feed-column" aria-labelledby="feed-heading">
+    <h2 id="feed-heading">Public feed</h2>
+    <form class="filters" method="get" action="{{ url_for('pages.index') }}">
+      <input name="q" value="{{ search }}" placeholder="Search ideas" maxlength="100" aria-label="Search ideas">
+      <select name="category" aria-label="Category">
+        <option value="">All categories</option>
+        {% for c in categories %}
+          <option value="{{ c }}" {{ 'selected' if c == category }}>{{ c }}</option>
+        {% endfor %}
+      </select>
+      <select name="sort" aria-label="Sort by">
+        <option value="recent" {{ 'selected' if sort == 'recent' }}>Most recent</option>
+        <option value="popular" {{ 'selected' if sort == 'popular' }}>Most popular</option>
+      </select>
+      <button class="button small" type="submit">Search</button>
+    </form>
 
-  {% for idea in ideas %}
-    <article class="card idea">
-      <h3>
-        <a href="{{ url_for('ideas.detail', idea_id=idea['id']) }}">{{ idea['title'] }}</a>
-        {% if idea['is_featured'] %}<span class="badge featured">Pinned</span>{% endif %}
-      </h3>
-      <p class="meta muted">
-        {{ idea['category'] }} · by {{ idea['author'] }} · {{ idea['published_at']|day }}
-      </p>
-      <p class="description">{{ idea['description']|truncate(200) }}</p>
-      <p class="meta muted">
-        {{ idea['vote_count'] }} vote{{ 's' if idea['vote_count'] != 1 }} ·
-        {{ idea['comment_count'] }} comment{{ 's' if idea['comment_count'] != 1 }}
-      </p>
-    </article>
-  {% else %}
-    <div class="card">
-      {% if search or category %}
-        <p class="muted">No ideas match your search. <a href="{{ url_for('pages.index') }}">Clear filters</a></p>
-      {% else %}
-        <p class="muted">No ideas have been published yet.</p>
-      {% endif %}
-    </div>
-  {% endfor %}
+    {% for idea in ideas %}
+      <article class="card idea feed-card">
+        <div class="feed-meta">
+          <div class="feed-author">
+            {% if idea['author_avatar'] %}
+              <img class="feed-avatar" src="{{ idea['author_avatar'] }}" alt="" referrerpolicy="no-referrer">
+            {% else %}
+              <span class="feed-avatar feed-avatar-placeholder" aria-hidden="true">{{ idea['author'][0]|upper }}</span>
+            {% endif %}
+            <span>@{{ idea['author'] }}</span>
+          </div>
+          <time class="feed-time" datetime="{{ idea['published_at'] }}">{{ idea['published_at']|timeago }}</time>
+          <span class="category-chip">{{ idea['category'] }}</span>
+          {% if idea['is_featured'] %}
+            <span class="feed-pin" title="Pinned idea">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5 2h6l-1 4 2 2v1H8.5v5h-1V9H4V8l2-2-1-4Z"/>
+              </svg>
+              <span>Pinned</span>
+            </span>
+          {% endif %}
+        </div>
+        <h3>
+          <a href="{{ url_for('ideas.detail', idea_id=idea['id']) }}">{{ idea['title'] }}</a>
+        </h3>
+        <p class="feed-description">{{ idea['description'] }}</p>
+        <p class="feed-counts muted">
+          {{ idea['vote_count'] }} vote{{ 's' if idea['vote_count'] != 1 }} ·
+          {{ idea['comment_count'] }} comment{{ 's' if idea['comment_count'] != 1 }}
+        </p>
+      </article>
+    {% else %}
+      <div class="card">
+        {% if search or category %}
+          <p class="muted">No ideas match your search. <a href="{{ url_for('pages.index') }}">Clear filters</a></p>
+        {% else %}
+          <p class="muted">No ideas have been published yet.</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </section>
 {% endblock %}

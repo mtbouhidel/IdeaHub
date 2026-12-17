@@ -31,7 +31,7 @@ SORTS = {
 IDEA_SELECT = """
 SELECT i.id, i.user_id, i.title, i.description, i.category, i.status, i.is_featured,
        i.rejection_reason, i.created_at, i.published_at, i.updated_at,
-       u.username AS author,
+       u.username AS author, u.avatar_url AS author_avatar,
        (SELECT COUNT(*) FROM votes v WHERE v.idea_id = i.id)    AS vote_count,
        (SELECT COUNT(*) FROM comments c WHERE c.idea_id = i.id) AS comment_count
 FROM ideas i
