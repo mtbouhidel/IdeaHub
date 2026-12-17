@@ -1,17 +1,17 @@
 /* IdeaHub styles. Colors live in the variables below: change them to re-theme the site. */
 :root {
   color-scheme: light;
-  --bg: #f6f7f9;
+  --bg: #f3f4f6;
   --card: #ffffff;
-  --text: #1c2330;
-  --muted: #667085;
+  --text: #1f2937;
+  --muted: #6b7280;
   --accent: #2f5fd0;
   --accent-text: #ffffff;
-  --border: #dde1e8;
-  --error-bg: #fdecec;
-  --error-text: #9b1c1c;
-  --success-bg: #e8f6ee;
-  --success-text: #1b6b3a;
+  --border: #e5e7eb;
+  --error-bg: #f8d7da;
+  --error-text: #842029;
+  --success-bg: #d1e7dd;
+  --success-text: #0f5132;
 }
 
 :root[data-theme="dark"] {
@@ -188,8 +188,8 @@ dl.details dd { margin: 0; word-break: break-word; }
 .filters .button { margin-top: 0; }
 
 .button.small { margin-top: 0; padding: 6px 12px; font-size: 0.9rem; }
-.button.danger { background: #b42318; border-color: #b42318; color: #fff; }
-.button.secondary.danger { background: transparent; color: #b42318; }
+.button.danger { background: #dc3545; border-color: #dc3545; color: #fff; }
+.button.secondary.danger { background: transparent; color: #dc3545; }
 :root[data-theme="dark"] .button.danger { background: #9f2d28; border-color: #9f2d28; }
 :root[data-theme="dark"] .button.secondary.danger { color: #ffb4ab; border-color: #ffb4ab; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
